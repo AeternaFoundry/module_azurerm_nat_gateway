@@ -8,5 +8,15 @@ resource "azurerm_nat_gateway" "nat_gateways" {
   sku_name                = each.value.sku_name
   tags                    = each.value.tags
   zones                   = each.value.zones
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
